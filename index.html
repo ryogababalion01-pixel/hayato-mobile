@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#060b16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ハヤト">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>ハヤト</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#060b16;color:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+#ringbox{position:relative;width:min(72vw,40vh);aspect-ratio:1;margin-top:2vh;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);filter:blur(10px);transition:opacity 1s,transform 1s cubic-bezier(.2,1.4,.4,1),filter 1s}
+body.appeared #ringbox{opacity:1;transform:none;filter:none}
+#ringbox svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes spin{to{rotate:360deg}}
+@keyframes spinr{to{rotate:-360deg}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.ring{stroke:#4a5a74;transition:stroke .6s}
+#face{width:86%;height:86%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1c2c4a,#0b1220 70%);box-shadow:0 0 0 3px #22314f;transition:box-shadow .6s}
+body[data-mode="hayato"] .ring{stroke:#7fd4ff}
+body[data-mode="user"] .ring{stroke:#8affc1}
+body[data-mode="hayato"] #face{box-shadow:0 0 0 4px rgba(56,140,255,.9),0 0 34px rgba(56,140,255,.8);animation:pulse 1.2s ease-in-out infinite}
+body[data-mode="user"] #face{box-shadow:0 0 0 4px rgba(40,220,130,.9),0 0 34px rgba(40,220,130,.8);animation:pulse 1.2s ease-in-out infinite}
+#status{margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(11,18,32,.9);font-size:13px;display:flex;align-items:center;gap:8px}
+#dot{width:8px;height:8px;border-radius:4px;background:#6b7a90}
+body[data-mode="hayato"] #dot{background:#388cff}
+body[data-mode="user"] #dot{background:#28dc82}
+#caption{margin-top:14px;width:100%;max-width:520px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 16px;border-radius:14px;border:1px solid #388cff;background:rgba(11,18,32,.92);font-size:15px;line-height:1.6;white-space:pre-wrap}
+.msg.user{border-color:#28dc82;align-self:flex-end}
+#bar{width:100%;max-width:520px;display:flex;align-items:center;gap:12px;margin-top:12px}
+#text{flex:1;height:48px;border-radius:24px;border:1px solid #2a3a58;background:rgba(11,18,32,.92);color:#fff;font-size:16px;padding:0 18px;outline:none}
+#mic{width:64px;height:64px;border-radius:50%;border:none;background:#1a5cff;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(26,92,255,.6)}
+#mic.on{background:#0fbf62;box-shadow:0 0 26px rgba(15,191,98,.8);animation:pulse 1s infinite}
+#mic svg{width:30px;height:30px}
+</style>
+</head>
+<body data-mode="idle">
+<canvas id="gl"></canvas>
+<div id="app">
+  <div id="ringbox">
+    <svg viewBox="0 0 140 140" style="animation:spin 14s linear infinite"><circle class="ring" cx="70" cy="70" r="68" fill="none" stroke-width="1" stroke-dasharray="2 6"/><path class="ring" d="M70 2 A68 68 0 0 1 138 70" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 140 140" style="animation:spinr 9s linear infinite"><circle class="ring" cx="70" cy="70" r="64" fill="none" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="30 12 4 12"/></svg>
+    <div id="face"></div>
+  </div>
+  <div id="status"><span id="dot"></span><span id="statusText">待機中</span></div>
+  <div id="caption"></div>
+  <form id="bar">
+    <input id="text" placeholder="ハヤトに話しかける" autocomplete="off" enterkeyhint="send">
+    <button id="mic" type="button" aria-label="話す"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg></button>
+  </form>
+</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module" src="fx.js"></script>
+<script type="module" src="avatar.js"></script>
+<script src="brain.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
